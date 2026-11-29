@@ -188,9 +188,10 @@ def build_figure2_storage_vs_utility(
     viol_pct = [0.00, 17.35, 21.79]
     drift_pct = [19.14, 23.15, 79.80]
     xb = np.arange(len(methods_bar))
-    wb = 0.34
-    b1 = ax.bar(xb - wb / 2, viol_pct, width=wb, color="#B5533C", edgecolor="#1F2937", linewidth=0.45, alpha=0.92, label="False-Stable Violation Rate (%)")
-    b2 = ax.bar(xb + wb / 2, drift_pct, width=wb, color="#1B4965", edgecolor="#1F2937", linewidth=0.45, alpha=0.92, label="Orbital-Drift False Triggers (%)")
+    wb = 0.33
+    gap = 0.015
+    b1 = ax.bar(xb - wb / 2 - gap, viol_pct, width=wb, color="#B5533C", edgecolor="none", linewidth=0.0, alpha=0.95, label="False-Stable Violation Rate (%)")
+    b2 = ax.bar(xb + wb / 2 + gap, drift_pct, width=wb, color="#1B4965", edgecolor="none", linewidth=0.0, alpha=0.95, label="Orbital-Drift False Triggers (%)")
     for rect, v in zip(b1, viol_pct):
         if v == 0:
             ax.text(rect.get_x() + rect.get_width() / 2 - 0.05, 1.8, "0% orth.\n(0.006% sm.)",

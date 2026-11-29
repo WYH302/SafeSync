@@ -25,7 +25,7 @@ PALETTE = {
     "webp": "#334155",          # Dark Slate (Stateless WebP)
     "dct": "#64748B",           # Mid Slate (DCT bound)
     "lowres": "#7B8A9B",        # Cool Neutral Slate (4x WebP ref)
-    "bar_base": "#D9E1E8",      # Soft Neutral Slate Tint (Standalone base bars)
+    "bar_base": "#CBD5E1",      # Soft Neutral Slate (borderless standalone base bars)
     "zone_bg": "#EEF4F8",       # Subtle Ice-Navy Tint (Pareto CPU Zone)
 }
 
@@ -66,7 +66,7 @@ def main() -> None:
     tcm32_f1 = float(l32["tcm"]["building_f1"])
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.16, 2.38), gridspec_kw={"width_ratios": [1.18, 1.0]})
-    fig.subplots_adjust(left=0.072, right=0.994, bottom=0.188, top=0.872, wspace=0.25)
+    fig.subplots_adjust(left=0.072, right=0.994, bottom=0.208, top=0.875, wspace=0.25)
 
     # ------------------------------------------------------------------
     # Panel (a): Performance-Efficiency Pareto Frontier (SpaceNet 7, 32 KiB)
@@ -146,12 +146,13 @@ def main() -> None:
     gains = [(t - b) * 100.0 for b, t in zip(base_vals, tcpcr_vals)]
     x_labels = ["WebP\n(0 B)", "Hyperprior\n(61.1 MB)", "LIC-TCM\n(4.18 GB)"]
     xb = np.arange(len(x_labels))
-    wb = 0.34
+    wb = 0.33
+    gap = 0.015
 
-    bars_base = ax2.bar(xb - wb / 2, base_vals, width=wb, color=PALETTE["bar_base"], edgecolor="#1F2937",
-                        linewidth=0.45, label="Standalone Base Codec", zorder=3)
-    bars_tp = ax2.bar(xb + wb / 2, tcpcr_vals, width=wb, color=PALETTE["safesync"], edgecolor="#1F2937",
-                      linewidth=0.45, label="+ SafeSync TC-PCR (Ours)", zorder=4)
+    bars_base = ax2.bar(xb - wb / 2 - gap, base_vals, width=wb, color=PALETTE["bar_base"], edgecolor="none",
+                        linewidth=0.0, label="Standalone Base Codec", zorder=3)
+    bars_tp = ax2.bar(xb + wb / 2 + gap, tcpcr_vals, width=wb, color=PALETTE["safesync"], edgecolor="none",
+                      linewidth=0.0, label="+ SafeSync TC-PCR (Ours)", zorder=4)
 
     ax2.axhline(ora_u30, color=PALETTE["tcm"], linestyle="--", linewidth=0.85, zorder=5)
     ax2.text(-0.42, ora_u30 + 0.012, f"Hyperprior GT Oracle ({ora_u30:.3f})", fontsize=6.25,
