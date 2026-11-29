@@ -197,7 +197,7 @@ If you find this codebase, protocol design, or ablation analysis helpful in your
 
 ```bibtex
 @article{wu2026safesync,
-  author  = {Wu, Yonghao and Gan, Wensheng},
+  author  = {Wu, Yonghao and Wu, Jiayang and Gan, Wensheng and Yu, Philip S.},
   title   = {{SafeSync}: Zero-Matrix Certified State Synchronization and Codec-Agnostic Open-World Routing for Bandwidth-Constrained {LEO} {Earth} Observation},
   journal = {IEEE Transactions on Geoscience and Remote Sensing},
   year    = {2026},
