@@ -12,7 +12,7 @@
 [![Sender: CPU-Only](https://img.shields.io/badge/Pixel_Sender-CPU_Only_(117.5ms)-2EA44F.svg)](#computational-cost--reproducibility--算力开销与复现环境)
 [![Benchmarks](https://img.shields.io/badge/Datasets-SpaceNet_7_%7C_SECOND-F59E0B.svg)](#key-empirical-findings--核心实验结果)
 
-[**English**](#english-overview) · [**简体中文**](#中文说明) · [**Editable Architecture (`PPTX` / `SVG`)**](assets/layered_state.pptx) · [**Lessons & Pitfalls / 踩坑复盘**](#design-reflections-failed-attempts--honest-trade-offs--思考过程踩坑复盘与适用边界) · [**Quickstart / 快速上手**](#quickstart--快速开始) · [**Citation / 引用**](#citation--引用说明)
+[**English**](#english-overview) · [**简体中文**](#中文说明) · [**Editable Architecture (`SVG`)**](assets/layered_state.svg) · [**Lessons & Pitfalls / 踩坑复盘**](#design-reflections-failed-attempts--honest-trade-offs--思考过程踩坑复盘与适用边界) · [**Quickstart / 快速上手**](#quickstart--快速开始) · [**Citation / 引用**](#citation--引用说明)
 
 </div>
 
@@ -36,7 +36,7 @@ We also explicitly report the **operating regimes where heavy neural codecs rema
 
 <div align="center">
 <img src="assets/layered_state.png" alt="SafeSync Dual-Tier Architecture" width="98%"/>
-<p><em>Fig. 2. Overall dual-tier architecture of SafeSync for asymmetric space–ground state synchronization and co-construction (editable 1:1 PowerPoint &amp; SVG available in <a href="assets/layered_state.pptx"><code>assets/layered_state.pptx</code></a> and <a href="assets/layered_state.svg"><code>assets/layered_state.svg</code></a>).</em></p>
+<p><em>Fig. 2. Overall dual-tier architecture of SafeSync for asymmetric space–ground state synchronization and co-construction (editable lossless vector SVG available in <a href="assets/layered_state.svg"><code>assets/layered_state.svg</code></a>).</em></p>
 </div>
 
 ---
@@ -197,7 +197,7 @@ If you find this codebase, protocol design, or ablation analysis helpful in your
 
 ```bibtex
 @article{wu2026safesync,
-  author  = {Wu, Yonghao and Wu, Jiayang and Gan, Wensheng and Yu, Philip S.},
+  author  = {Wu, Yonghao and Gan, Wensheng},
   title   = {{SafeSync}: Zero-Matrix Certified State Synchronization and Codec-Agnostic Open-World Routing for Bandwidth-Constrained {LEO} {Earth} Observation},
   journal = {IEEE Transactions on Geoscience and Remote Sensing},
   year    = {2026},
